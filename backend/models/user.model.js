@@ -10,9 +10,9 @@ const userSchema=new mongoose.Schema({
         unique:true
     },
     phoneNumber:{
-        type:Number,
+        type:String,
         required:true
-        },
+    },
         password:{
             type:String,
             required:true,
@@ -20,19 +20,18 @@ const userSchema=new mongoose.Schema({
         role:{
             type:String,
             enum:['student','recruiter'],
-            required:trusted
+            required:true
         },
         profile:{
             bio:{type:String},
             skills:[{type:String}],
             resume:{type:String}, // URL to resume file
-            resumeOriginalName:{
-                type:String }
-                Company:{type:mongoose.Schema.Types.ObjectId,ref:'Company'},
-                profilePhoto:{
-                    type:String,
-                    default:" "
-                }
+            resumeOriginalName:{type:String},
+            company:{type:mongoose.Schema.Types.ObjectId, ref:'Company'},
+            profilePhoto:{
+                type:String,
+                default:""
+            }
         },
-    },{timestamps:true});
+    }, {timestamps:true});
     export const User=mongoose.model('User',userSchema);
